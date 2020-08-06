@@ -171,6 +171,21 @@ This message is an object with the following fields:
 
 ## Schedule instances
 
+This message is an object with the following fields:
+
+* `action` - string, `"schedule_instances"`
+* `run_id` - ID of a run to be scheduled.
+* `instance_ids` - list of IDs of instances to be started.
+
 # Worker Messages
 
 Workers receive messages on the "performance" and "regression" queues. Both queues function identically. The difference between them is that the scheduler can choose to send runs to either queue based on a user hint. For example, worker processes reading the "performance" queue could be set up on a dedicated cluster of identical hardware, whereas "regression" worker processes could be set up on heterogeneous systems where the performance does not need to be closely controlled.
+
+## Run instances
+
+This message is an object with the following fields:
+
+* `action` - `"run"`
+* `solver_id` - ID of the solver to run
+* `instance_ids` - list of IDs of instances to run
+* `arguments` - command-line arguments to the solver
