@@ -117,4 +117,60 @@ Returns a list of run objects corresponding to all runs of this solver.
 
 # Run API
 
+## Run List API: `/runs`
+
+### GET
+
+Returns a list of run objects corresponding to all runs of this solver.
+
+### POST
+
+Schedules a new run to be started immediately. The request body must be an object with the following fields:
+
+* `benchmark_id` - ID of the benchmark to be run
+* `solver_id` - ID of the solver to be used
+* `performance` - Boolean. Set to false to schedule as a regression, or true to schedule as a performance test.
+* `arguments` - string, optional. Command-line arguments to pass to the solver. If this parameter is not specified, the solver's default arguments are used.
+
+## Run API: `/runs/<id>`
+
+`id` must be a valid run ID.
+
+### GET
+
+Returns a single run object corresponding to the selected run ID.
+
+### POST
+
+Issues control commands to change how a run is scheduled. The request body must be an object with the following fields:
+
+* `action` - string. Specifies the command to issue (see below).
+
+The following actions are available:
+
+* `"reschedule"` - reschedules the specified run. This command is useful for testing a setup if a run is started but not finished, and messages in the queue were lost or not processed correctly.
+
 # Result API
+
+## Run Result API: `/runs/<id>/results`
+
+### GET
+
+### POST
+
+# Scheduler Messages
+
+Scheduler processes receive messages on the "scheduler" queue.
+
+## Schedule run
+
+This message is an object with the following fields:
+
+* `action` - string, `"schedule"`
+* `id` - ID of a run to be scheduled.
+
+## Schedule instances
+
+# Worker Messages
+
+Workers receive messages on the "performance" and "regression" queues. Both queues function identically. The difference between them is that the scheduler can choose to send runs to either queue based on a user hint. For example, worker processes reading the "performance" queue could be set up on a dedicated cluster of identical hardware, whereas "regression" worker processes could be set up on heterogeneous systems where the performance does not need to be closely controlled.
