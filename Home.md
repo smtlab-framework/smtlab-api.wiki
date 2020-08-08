@@ -131,6 +131,7 @@ Schedules a new run to be started immediately. The request body must be an objec
 * `solver_id` - ID of the solver to be used
 * `performance` - Boolean. Set to false to schedule as a regression, or true to schedule as a performance test.
 * `arguments` - string, optional. Command-line arguments to pass to the solver. If this parameter is not specified, the solver's default arguments are used.
+* `description` - string, optional. Human-readable description of the run. 
 
 ## Run API: `/runs/<id>`
 
