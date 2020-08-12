@@ -178,6 +178,18 @@ This message is an object with the following fields:
 * `run_id` - ID of a run to be scheduled.
 * `instance_ids` - list of IDs of instances to be started.
 
+## Process results
+
+This message is an object with the following fields:
+
+* `action` - string, `"process_results"`
+* `run_id` - int, ID of the run corresponding to these results
+* `results` - list of result objects, each of which has the following fields:
+  * `instance_id` - int, ID of the instance corresponding to this result
+  * `result` - string, must be one of the following: `"sat"`, `"unsat"`, `"timeout"`, `"unknown"`, `"error"`
+  * `stdout` - string, text corresponding to standard output of the solver. This should include the model if `result = "sat"`.
+  * `runtime` - int, wall time of the instance in milliseconds
+
 # Worker Messages
 
 Workers receive messages on the "performance" and "regression" queues. Both queues function identically. The difference between them is that the scheduler can choose to send runs to either queue based on a user hint. For example, worker processes reading the "performance" queue could be set up on a dedicated cluster of identical hardware, whereas "regression" worker processes could be set up on heterogeneous systems where the performance does not need to be closely controlled.
