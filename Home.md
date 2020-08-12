@@ -174,7 +174,7 @@ Publishes multiple results for the given run. The request body must be a list of
 * `stdout`
 * `runtime`
 
-Returns status code 204 with empty body on success.
+Returns a list of result objects with assigned IDs on success.
 
 # Scheduler Messages
 
