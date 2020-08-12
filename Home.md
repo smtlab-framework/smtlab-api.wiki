@@ -157,7 +157,22 @@ The following actions are available:
 
 ### GET
 
+Returns a list of all available results for this run. Each entry in the list is an object with the following fields:
+
+* `result_id`: int, unique ID of this result
+* `run_id`: int, unique ID of the associated run
+* `instance_id`: int, unique ID of the associated instance
+* `result`: string, must be one of the following: `"sat"`, `"unsat"`, `"timeout"`, `"unknown"`, `"error"`
+* `stdout`: string, standard output from the solver
+* `runtime`: int, wall time of the solver in milliseconds
+
 ### POST
+
+Publishes multiple results for the given run. The request body must be a list of result objects with the following fields (as above):
+* `instance_id`
+* `result`
+* `stdout`
+* `runtime`
 
 # Scheduler Messages
 
