@@ -216,6 +216,7 @@ Workers receive messages on the "performance" and "regression" queues. Both queu
 This message is an object with the following fields:
 
 * `action` - `"run"`
+* `run_id` - ID of the run (for publishing results)
 * `solver_id` - ID of the solver to run
 * `instance_ids` - list of IDs of instances to run
 * `arguments` - command-line arguments to the solver
