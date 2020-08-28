@@ -45,7 +45,7 @@ Returns all runs of this benchmark. The response is a list of run objects with t
 * `id` - the unique identifier of the run
 * `benchmark_id` - the ID of the corresponding benchmark
 * `solver_id` - the ID of the corresponding solver
-* `arguments` - the command-line arguments to pass to the solver
+* `arguments` - the command-line arguments to pass to the solver, expressed as a JSON array of strings
 * `performance` - Boolean flag: if true, this is a "performance" run, if false, this is a "regression" run. Used as a scheduler hint
 
 ## Benchmark Instance List API: `/benchmarks/<id>/instances`
@@ -82,7 +82,7 @@ Returns a list of solver objects with the following fields:
 * `id` - the unique identifier of the solver
 * `name` - the human-readable name of the solver
 * `validation_solver` - Boolean flag. If true, this solver is used for validation and ground truth of instances.
-* `default_arguments` - string, default arguments this solver is called with during a run, or for validation
+* `default_arguments` - string, default arguments this solver is called with during a run, or for validation. JSON array of strings
 
 ### POST
 
@@ -91,7 +91,7 @@ Uploads a new solver. The request body must be an object with the following fiel
 * `name` - string, the human-readable name of the solver
 * `validation_solver` - boolean, marks whether this solver is used for validation and ground truth of instances
 * `base64_binary` - string, the Base64-encoded binary of the solver
-* `default_arguments` - string, optional, default arguments this solver is called with during a run, or for validation
+* `default_arguments` - string, optional, default arguments this solver is called with during a run, or for validation. JSON array of strings
 
 ## Solver API: `/solvers/<id>`
 
@@ -105,7 +105,7 @@ Returns a solver object with the following fields:
 * `name` - string, the human-readable name of the solver
 * `validation_solver` - boolean, marks whether this solver is used for validation and ground truth of instances
 * `base64_binary` - string, the Base64-encoded binary of the solver
-* `default_arguments` - string, optional, default arguments this solver is called with during a run, or for validation
+* `default_arguments` - string, optional, default arguments this solver is called with during a run, or for validation. JSON array of strings
 
 ## Solver Run API: `/solvers/<id>/runs`
 
@@ -130,7 +130,7 @@ Schedules a new run to be started immediately. The request body must be an objec
 * `benchmark_id` - ID of the benchmark to be run
 * `solver_id` - ID of the solver to be used
 * `performance` - Boolean. Set to false to schedule as a regression, or true to schedule as a performance test.
-* `arguments` - string, optional. Command-line arguments to pass to the solver. If this parameter is not specified, the solver's default arguments are used.
+* `arguments` - string, optional. Command-line arguments to pass to the solver. If this parameter is not specified, the solver's default arguments are used. JSON array of strings
 * `description` - string, optional. Human-readable description of the run. 
 
 ## Run API: `/runs/<id>`
