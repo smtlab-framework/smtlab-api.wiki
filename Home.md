@@ -159,10 +159,10 @@ The following actions are available:
 
 Returns a list of all available results for this run. Each entry in the list is an object with the following fields:
 
-* `result_id`: int, unique ID of this result
+* `id`: int, unique ID of this result
 * `run_id`: int, unique ID of the associated run
 * `instance_id`: int, unique ID of the associated instance
-* `result`: string, must be one of the following: `"sat"`, `"unsat"`, `"timeout"`, `"unknown"`, `"error"`
+* `result`: string, must be one of the following: `"no_result"`, `"sat"`, `"unsat"`, `"timeout"`, `"unknown"`, `"error"`
 * `stdout`: string, standard output from the solver
 * `runtime`: int, wall time of the solver in milliseconds
 
@@ -175,6 +175,25 @@ Publishes multiple results for the given run. The request body must be a list of
 * `runtime`
 
 Returns a list of result objects with assigned IDs on success.
+
+## Result Validation API: `/results/<id>/validation`
+
+### GET
+
+Returns a list of validation results for the given result. Each entry in the list is an object with the following fields:
+
+* `id`: the unique ID of this validation result
+* `result_id`: ID of the result corresponding to this validation result
+* `solver_id`: ID of the solver that was used to validate this result
+* `validation`: string, must be one of the following: `"no_result"`, `"valid"`, `"invalid"`, `"timeout"`, `"unknown"`, `"error"`
+* `stdout`: string, standard output from the solver
+
+### POST
+
+Publishes multiple validation results for the given result. The request body must be a list of objects with the following fields (as above):
+* `solver_id`
+* `validation`
+* `stdout`
 
 # Scheduler Messages
 
