@@ -253,3 +253,11 @@ This message is an object with the following fields:
 * `solver_id` - ID of the solver to run
 * `instance_ids` - list of IDs of instances to run
 * `arguments` - command-line arguments to the solver
+
+## Validate result
+
+This message is an object with the following fields:
+
+* `action` - `"validate"`
+* `result_id` - ID of the result
+* `solver_id` - ID of the validation solver to use
