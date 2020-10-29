@@ -59,6 +59,14 @@ Returns all instances in this benchmark. The response is a list of instance obje
 * `id` - the unique identifier of the instance
 * `name` - the human-readable name of the instance
 
+## Benchmark Instance Linking API: `/benchmarks/<id>/instances/link`
+
+`id` must be a valid benchmark ID.
+
+### POST
+
+Links existing instances to the selected benchmark. The request body must be a list of instance IDs.
+
 ## Instance API: `/instances/<id>`
 
 `id` must be a valid instance ID.
