@@ -161,6 +161,22 @@ The following actions are available:
 
 # Result API
 
+## Run Summary API: `/runs/<id>/summary`
+
+### GET
+
+Returns an object that summarizes the results of a run. The summary object has the following fields:
+
+* `id`: int. Unique ID of this run
+* `results`: int. Number of results posted for this run
+* `total_time`: int. Total time, in milliseconds, spent by the solver.
+* `total_time_minus_timeouts`: int. As total time but computed excluding "timeout" results.
+* `sat`: int. Number of "sat" results.
+* `unsat`: int. Number of "unsat" results.
+* `timeout`: int. Number of "timeout" results.
+* `unknown`: int. Number of "unknown" results.
+* `error`: int. Number of "error" results.
+
 ## Run Result API: `/runs/<id>/results`
 
 ### GET
